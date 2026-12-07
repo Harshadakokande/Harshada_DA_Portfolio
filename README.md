@@ -10,11 +10,10 @@ A responsive, dark navy and electric-blue portfolio built with HTML5, CSS3 and v
 
 ## Resume
 
-Place the PDF at:
+The portfolio links to the resume on Google Drive:
 
-`assets/resume/Harshada_Kokande_Resume.pdf`
-
-The View Resume and Download Resume buttons use this path.
+- [View resume](https://drive.google.com/file/d/1eDC4IUl3UrQ87j8bvjhi8mfOjQaz7dHt/view?usp=sharing)
+- [Direct download](https://drive.google.com/uc?export=download&id=1eDC4IUl3UrQ87j8bvjhi8mfOjQaz7dHt)
 
 ## LinkedIn
 
