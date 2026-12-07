@@ -1,24 +1,39 @@
-# Edwin Aldrin — Data Analyst Portfolio
+# Harshada Kokande — Data Analyst Portfolio
 
-A responsive, Arcadia-inspired portfolio built with HTML, CSS and vanilla JavaScript.
+A responsive, dark navy and electric-blue portfolio built with HTML5, CSS3 and vanilla JavaScript.
 
-## Run locally
-1. Extract the ZIP.
-2. Open `PORTFOLIO/index.html` in a browser, or use VS Code Live Server.
-3. Keep the `assets` folder beside `index.html`; asset paths are relative.
+## Local preview
+
+1. Open `index.html` directly in a browser.
+2. Recommended: open the project in VS Code and use the Live Server extension.
+3. Keep `assets/`, `style.css`, `script.js` and `index.html` together in the project folder.
+
+## Resume
+
+Place the PDF at:
+
+`assets/resume/Harshada_Kokande_Resume.pdf`
+
+The View Resume and Download Resume buttons use this path.
+
+## LinkedIn
+
+The LinkedIn links are placeholders until the real LinkedIn profile URL is provided.
+
+## GitHub Pages
+
+1. Push this project to a GitHub repository.
+2. Open **Settings → Pages**.
+3. Under **Build and deployment**, select **Deploy from a branch**.
+4. Choose the repository's default branch and `/ (root)`.
+5. Save and wait for GitHub Pages to publish the site.
+
+The portfolio will then be available at `https://<your-github-username>.github.io/<repository-name>/`.
 
 ## Structure
-- `index.html` — sections, content, accessible navigation and metadata
-- `style.css` — responsive evergreen/luminous-green theme, cards and transitions
-- `script.js` — mobile menu, scroll progress, reveal animations, certificate lightbox, copy-email action and back-to-top button
-- `assets/images/` — portrait, project images, training certificate and supporting visuals
-- `assets/icons/` — favicon, logo and skill icons
-- `assets/resume/` — downloadable PDF resume
 
-## Before publishing
-- Verify that project GitHub links point to the exact repositories for each project. They currently lead to the GitHub profile because project-specific repository URLs were not supplied in the portfolio materials.
-- The portfolio certificate section uses the supplied Besant Technologies Data Analyst Training certificate.
-- Keep the job responsibilities consistent with your actual work and update them as your role evolves.
-- Publish the complete `PORTFOLIO` folder to GitHub Pages or your chosen static hosting provider.
-
-- `#resume` — resume summary card with View Resume and Download PDF actions.
+- `index.html` — semantic portfolio content and navigation
+- `style.css` — responsive visual design and project thumbnails
+- `script.js` — mobile menu, scroll effects, reveal animations and project filters
+- `assets/icons/hk-favicon.svg` — HK initials favicon
+- `assets/resume/` — resume PDF location

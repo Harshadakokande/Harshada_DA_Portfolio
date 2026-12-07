@@ -30,7 +30,9 @@ function updateScrollUI() {
 window.addEventListener("scroll", updateScrollUI, { passive: true });
 updateScrollUI();
 
-backToTop?.addEventListener("click", () => window.scrollTo({ top: 0, behavior: "smooth" }));
+backToTop?.addEventListener("click", () => {
+  window.scrollTo({ top: 0, behavior: "smooth" });
+});
 
 const revealItems = document.querySelectorAll(".reveal");
 if ("IntersectionObserver" in window) {
@@ -42,6 +44,7 @@ if ("IntersectionObserver" in window) {
       }
     });
   }, { threshold: 0.12, rootMargin: "0px 0px -35px 0px" });
+
   revealItems.forEach((item, index) => {
     item.style.transitionDelay = `${Math.min(index % 4, 3) * 65}ms`;
     revealObserver.observe(item);
@@ -50,33 +53,8 @@ if ("IntersectionObserver" in window) {
   revealItems.forEach((item) => item.classList.add("is-visible"));
 }
 
-const lightbox = document.getElementById("certificate-lightbox");
-const lightboxImage = lightbox?.querySelector("img");
-const closeLightbox = () => {
-  if (!lightbox) return;
-  lightbox.hidden = true;
-  document.body.classList.remove("no-scroll");
-};
-document.querySelectorAll(".certificate-open").forEach((button) => {
-  button.addEventListener("click", () => {
-    if (!lightbox || !lightboxImage) return;
-    lightboxImage.src = button.dataset.image || "assets/images/data-analyst-certificate.jpg";
-    lightbox.hidden = false;
-    document.body.classList.add("no-scroll");
-    lightbox.querySelector(".lightbox-close")?.focus();
-  });
-});
-lightbox?.querySelector(".lightbox-close")?.addEventListener("click", closeLightbox);
-lightbox?.addEventListener("click", (event) => {
-  if (event.target === lightbox) closeLightbox();
-});
-document.addEventListener("keydown", (event) => {
-  if (event.key === "Escape") closeLightbox();
-});
-
 document.querySelector(".copy-email")?.addEventListener("click", async (event) => {
-  const button = event.currentTarget;
-  const email = button.dataset.email;
+  const email = event.currentTarget.dataset.email;
   const feedback = document.querySelector(".copy-feedback");
   try {
     await navigator.clipboard.writeText(email);
@@ -86,66 +64,65 @@ document.querySelector(".copy-email")?.addEventListener("click", async (event) =
   }
 });
 
-
-// Project category filters
-
 const projectFilterButtons = document.querySelectorAll(".filter-button");
-const allProjectCards = document.querySelectorAll(".project-grid-all .project-card");
-
-const projectGroups = {
-  all: [
-    "EV Charging Demand Analytics",
-    "Train Enquiry System",
-    "Online Shopping Analytics Dashboard",
-    "Netflix Content Analytics",
-    "Online Shopping Database",
-    "Job Market Analytics Dashboard",
-    "Student Placement Analytics",
-    "Traffic Accident Dashboard",
-    "Excel Sales Dashboard"
-  ],
-
-  powerbi: [
-    "EV Charging Demand Analytics",
-    "Online Shopping Analytics Dashboard",
-    "Job Market Analytics Dashboard",
-    "Student Placement Analytics",
-    "Traffic Accident Dashboard"
-  ],
-
-  excel: [
-    "Netflix Content Analytics",
-    "Excel Sales Dashboard"
-  ],
-
-  sql: [
-    "Online Shopping Database"
-  ],
-
-  python: [
-    "Train Enquiry System"
-  ]
-};
+const projectCards = document.querySelectorAll(".project-card");
 
 projectFilterButtons.forEach((button) => {
   button.addEventListener("click", () => {
     const selectedFilter = button.dataset.filter || "all";
-    const allowedProjects = projectGroups[selectedFilter] || projectGroups.all;
 
-    // Update the selected filter button
     projectFilterButtons.forEach((item) => {
       const isActive = item === button;
-
       item.classList.toggle("active", isActive);
       item.setAttribute("aria-pressed", String(isActive));
     });
 
-    // Show only projects belonging to the selected category
-    allProjectCards.forEach((card) => {
-      const title = card.querySelector("h3")?.textContent.trim();
-
-      card.hidden = !allowedProjects.includes(title);
+    projectCards.forEach((card) => {
+      const categories = card.dataset.category || "";
+      card.hidden = selectedFilter !== "all" && !categories.split(" ").includes(selectedFilter);
     });
   });
-});
 
+  const certificateLightbox = document.createElement("div");
+  certificateLightbox.className = "certificate-lightbox";
+  certificateLightbox.setAttribute("role", "dialog");
+  certificateLightbox.setAttribute("aria-modal", "true");
+  certificateLightbox.setAttribute("aria-label", "Certificate preview");
+  certificateLightbox.hidden = true;
+  certificateLightbox.innerHTML = `
+    <button class="certificate-lightbox-close" type="button" aria-label="Close certificate preview">×</button>
+    <img class="certificate-lightbox-image" src="" alt="">
+    <p class="certificate-lightbox-caption"></p>
+  `;
+  document.body.appendChild(certificateLightbox);
+
+  const certificateLightboxImage = certificateLightbox.querySelector(".certificate-lightbox-image");
+  const certificateLightboxCaption = certificateLightbox.querySelector(".certificate-lightbox-caption");
+  const certificateLightboxClose = certificateLightbox.querySelector(".certificate-lightbox-close");
+
+  function closeCertificateLightbox() {
+    certificateLightbox.hidden = true;
+    document.body.classList.remove("no-scroll");
+    certificateLightboxImage.src = "";
+    certificateLightboxImage.alt = "";
+  }
+
+  document.querySelectorAll(".certificate-thumbnail").forEach((thumbnail) => {
+    thumbnail.addEventListener("click", () => {
+      certificateLightboxImage.src = thumbnail.dataset.image;
+      certificateLightboxImage.alt = thumbnail.dataset.title || "Certificate preview";
+      certificateLightboxCaption.textContent = thumbnail.dataset.title || "";
+      certificateLightbox.hidden = false;
+      document.body.classList.add("no-scroll");
+      certificateLightboxClose.focus();
+    });
+  });
+
+  certificateLightboxClose.addEventListener("click", closeCertificateLightbox);
+  certificateLightbox.addEventListener("click", (event) => {
+    if (event.target === certificateLightbox) closeCertificateLightbox();
+  });
+  document.addEventListener("keydown", (event) => {
+    if (event.key === "Escape" && !certificateLightbox.hidden) closeCertificateLightbox();
+  });
+});
