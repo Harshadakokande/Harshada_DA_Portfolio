@@ -30,6 +30,19 @@ The LinkedIn links are placeholders until the real LinkedIn profile URL is provi
 
 The portfolio will then be available at `https://<your-github-username>.github.io/<repository-name>/`.
 
+## AWS Amplify
+
+This repository includes `amplify.yml` for static website hosting.
+
+In AWS Amplify Hosting:
+
+1. Choose **Deploy without a framework** or select this repository.
+2. Amplify will run `npm install` and `npm run build`.
+3. The deploy artifact is the generated `dist` directory.
+4. If you previously configured a custom build, replace it with the repository build specification or select the detected `amplify.yml`.
+
+The application does not require any environment variables.
+
 ## Structure
 
 - `index.html` — semantic portfolio content and navigation

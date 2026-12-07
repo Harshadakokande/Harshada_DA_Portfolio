@@ -1,0 +1,13 @@
+{
+  "name": "harshada-da-portfolio",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Harshada Kokande data analyst portfolio",
+  "scripts": {
+    "build": "node build.js",
+    "start": "npx serve dist"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}
