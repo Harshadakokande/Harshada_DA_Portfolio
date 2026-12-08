@@ -108,6 +108,11 @@ h1{font-size:clamp(48px,6vw,76px);font-weight:700;margin:20px 0 10px}
 .thumb-fair{background:linear-gradient(135deg,#24344c,#4d6682)}
 .thumb-stock{background:linear-gradient(135deg,#10364a,#157d85);color:#66d9dc}
 .thumb-weather{background:linear-gradient(135deg,#22577a,#4da6b3)}
+.thumb-risklens{background:linear-gradient(135deg,#18294d,#5478ab)}
+.risk-grid{position:absolute;right:35px;top:42px;width:116px;height:116px;display:grid;grid-template-columns:repeat(3,1fr);gap:7px;transform:rotate(-8deg)}
+.risk-grid i{border-radius:8px;background:rgba(255,255,255,.28)}
+.risk-grid i:nth-child(2),.risk-grid i:nth-child(4),.risk-grid i:nth-child(6){background:rgba(255,198,92,.72)}
+.risk-grid i:nth-child(3),.risk-grid i:nth-child(5){background:rgba(255,119,112,.82)}
 .chart-bars{position:absolute;right:28px;top:48px;width:150px;height:110px;display:flex;align-items:end;gap:9px}
 .chart-bars i{width:20px;border-radius:5px 5px 0 0;background:rgba(255,255,255,.7)}
 .chart-bars i:nth-child(1){height:38px}.chart-bars i:nth-child(2){height:70px}.chart-bars i:nth-child(3){height:52px}.chart-bars i:nth-child(4){height:92px}.chart-bars i:nth-child(5){height:78px}
